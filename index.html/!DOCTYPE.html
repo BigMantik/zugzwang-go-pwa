@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zugzwang – 5×5</title>
+
+  <!-- Wichtig für mobile Ansicht -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- PWA-Farben (für iOS & Android) -->
+  <meta name="theme-color" content="#222222" />
+
+  <!-- iOS: Vollbild / Web-App-Modus -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Zugzwang" />
+
+  <!-- Manifest einbinden -->
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- iOS-Icon (192×192 reicht erstmal) -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <!-- Optional: Favicon -->
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+
+  <style>
+    /* HIER dein bisheriges CSS vom Spiel rein */
+  </style>
+</head>
+<body>
+  <!-- HIER dein bisheriger HTML-Body mit Board, Buttons etc. -->
+
+  <script>
+    // HIER dein bisheriger JavaScript-Code vom Spiel
+  </script>
+
+  <script>
+    // Service Worker Registrierung (für PWA & Offline)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('Service Worker registriert:', reg.scope))
+          .catch(err => console.error('Service Worker Fehler:', err));
+      });
+    }
+  </script>
+</body>
+</html>
